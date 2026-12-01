@@ -1,4 +1,4 @@
-const defaults={A1:'Cecilia',A2:'Summer',A3:'Will',A4:'Sia',A5:'Lu Qian',E1:'Eric',B1:'Rhea',B2:'Nicole',B3:'Christina',B4:'Ruby',B5:'Saga',B6:'Leo',B7:'Frank',C1:'Leeo',C2:'Qinrui Liu',C3:'Claire',C4:'Sylvia',C5:'Kaisen',C6:'Tycho',C7:'Eva',C8:'Bubble',D1:'Luna',D2:'Irene',D3:'Sophie',D4:'考赛尔',D5:'Wendy',D6:'Abbey',D7:'Fiona',D8:'Ivy Wang',F1:'Cathy',F2:'Tracy',G1:'空位',G2:'空位',G3:'Chun Liu',G4:'Weijie Liu',G5:'空位',G6:'空位'};
+const defaults={A1:'Cecilia',A2:'Summer',A3:'Will',A4:'Sia',A5:'Lu Qian',E1:'Eric',B1:'Rhea',B2:'Nicole',B3:'Christina',B4:'Ruby',B5:'Saga',B6:'Leo',B7:'Frank',C1:'Leeo',C2:'Qinrui Liu',C3:'Claire',C4:'Sylvia',C5:'Kaisen',C6:'Tycho',C7:'Eva',C8:'Bubble',D1:'Luna',D2:'Irene',D3:'Sophie',D4:'考赛尔',D5:'Wendy',D6:'Abbey',D7:'Fiona',D8:'Ivy',F1:'Cathy',F2:'Tracy',G1:'空位',G2:'空位',G3:'Chun Liu',G4:'Weijie Liu',G5:'空位',G6:'空位'};
 const people=window.ORG_PEOPLE;
 const normalizePersonName=value=>(value||'').trim().toLowerCase();
 const personIndex=new Map();Object.entries(people).forEach(([key,person])=>{const aliases=[key,person.english,person.english?.split(' ')[0],person.chinese];aliases.filter(Boolean).forEach(alias=>personIndex.set(normalizePersonName(alias),person))});
@@ -22,10 +22,10 @@ if(!localStorage.getItem(chunMigration)){
  if(!previousG3||previousG3==='空位'){savedSeats.G3='Chun Liu';localStorage.setItem('officeSeats',JSON.stringify(savedSeats))}
  localStorage.setItem(chunMigration,'1');
 }
-// One-time migration: assign D8 to 王文清 (Ivy Wang) in browsers that already saved a seat map.
-const ivyMigration='officeSeatsMigration_d8IvyWang_v1';
+// One-time migration: assign D8 to Ivy (王文清) in browsers that already saved a seat map.
+const ivyMigration='officeSeatsMigration_d8IvyWang_v2';
 if(!localStorage.getItem(ivyMigration)){
- if(normalizePersonName(savedSeats.D8)!=='ivy wang'){savedSeats.D8='Ivy Wang';localStorage.setItem('officeSeats',JSON.stringify(savedSeats))}
+ if(normalizePersonName(savedSeats.D8)!=='ivy'){savedSeats.D8='Ivy';localStorage.setItem('officeSeats',JSON.stringify(savedSeats))}
  localStorage.setItem(ivyMigration,'1');
 }
 let seats={...defaults,...savedSeats},editing=false,editId=null;const NS='http://www.w3.org/2000/svg',root=document.querySelector('#workstations'),financeRoot=document.querySelector('#financeSeats');
